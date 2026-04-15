@@ -1,0 +1,63 @@
+---
+market_research:
+  description: |-
+    Research the following business idea thoroughly:
+    Business Idea: {business_idea}
+    You must find:
+    1. Top 5 competitors (name, website, pricing if available)
+    2. What customers like about existing products (positive reviews)
+    3. What customers complain about (negative reviews, gaps)
+    4. Market size estimate
+    5. Recent news or trends in this market
+    Search the internet properly. Be specific and detailed.
+  expected_output: |-
+    A detailed research document with:
+    - List of top competitors with details
+    - Customer sentiment summary
+    - Market size and trends
+    - All sources used
+  agent: market_research_specialist
+analysis:
+  description: "Using the research data provided, analyse the market for:\nBusiness
+    Idea: {business_idea}      \nIdentify:\n1. Top 3 competitor strengths (what they
+    do well)\n2. Top 3 competitor weaknesses (where they fail)\n3. Market gaps — what
+    is nobody offering yet?\n4. Target customer profile (who is the ideal customer?)\n5.
+    Difficulty level to enter this market (Easy/Medium/Hard)"
+  expected_output: |-
+    A structured analysis with:
+    - SWOT-style breakdown
+    - Market gap opportunities
+    - Entry difficulty rating with reasons
+  agent: business_analyst
+  context:
+  - market_research
+report:
+  description: "Write a professional market research report for:\nBusiness Idea: {business_idea}
+    \     \nThe report must have these sections:\n1. Executive Summary (5 lines max)\n2.
+    Market Overview\n3. Competitor Analysis (table format if possible)\n4. Customer
+    Insights\n5. Market Gaps & Opportunities\n6. Key Risks    \nWrite in simple, professional
+    English. Use bullet points for easy reading."
+  expected_output: A complete, well-formatted market research report with all 6 sections
+    clearly written.
+  agent: professional_report_writer
+  context:
+  - analysis
+strategy_recommendation:
+  description: |-
+    Based on all the research and analysis for:
+    Business Idea: {business_idea}
+    Give a final recommendation:
+    1. DECISION: Go/ No-Go/ Go with Caution
+    2. Top 3 reasons for your decision
+    3. If Go — give a 90-day action plan (Month 1, Month 2, Month 3)
+    4. The ONE biggest opportunity you should focus on first
+    5. The ONE biggest risk to watch out for
+  expected_output: |-
+    A final strategy document with:
+    - Clear Go/No-Go decision
+    - Reasons
+    - 90-day action plan
+    - Key opportunity and risk
+  agent: business_strategist
+  context:
+  - report
